@@ -1260,6 +1260,9 @@ export class LivingNovelReader {
           ? 'is-err'
           : '';
 
+    const hasWorkerUrl = Boolean(normalizeWorkerUrl(this.settings.workerUrl));
+    const offlineDemoEffective = !hasWorkerUrl || this.settings.preferOfflineDemo;
+
     this.drawerBodyEl.innerHTML = `
       <div class="drawer-section">
         <label class="field-label" for="input-worker-url">Cloudflare Worker URL</label>
@@ -1305,13 +1308,18 @@ export class LivingNovelReader {
         <label class="toggle-row">
           <span class="toggle-copy">
             <span class="toggle-title">โหมดทดลองอ่าน (Offline Demo)</span>
-            <span class="toggle-desc">อ่านตัวอย่างนิยายต่อเนื่องและภาพหมึกบรรยากาศโดยไม่เรียก Worker</span>
+            <span class="toggle-desc">${
+              hasWorkerUrl
+                ? 'อ่านตัวอย่างนิยายต่อเนื่องและภาพหมึกบรรยากาศโดยไม่เรียก Worker'
+                : 'เปิดใช้งานอัตโนมัติจนกว่าจะกรอกและบันทึก Cloudflare Worker URL ด้านบน'
+            }</span>
           </span>
           <input
             type="checkbox"
             id="toggle-offline-demo"
             class="editorial-switch"
-            ${this.settings.preferOfflineDemo ? 'checked' : ''}
+            ${offlineDemoEffective ? 'checked' : ''}
+            ${hasWorkerUrl ? '' : 'disabled'}
           />
         </label>
       </div>

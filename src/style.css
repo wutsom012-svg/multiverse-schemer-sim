@@ -254,7 +254,8 @@ textarea:focus-visible {
 
 .illustration-stage {
   position: relative;
-  width: 100%;
+  width: min(100%, calc(46dvh * 16 / 9));
+  margin: 0 auto;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -616,7 +617,7 @@ textarea:focus-visible {
 }
 
 .action-dock-inner {
-  max-width: calc(var(--measure-novel) + 48px);
+  max-width: var(--stage-max-width);
   margin: 0 auto;
   padding: 10px 20px 2px;
 }
@@ -626,7 +627,7 @@ textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .dock-notice {
@@ -682,7 +683,7 @@ textarea:focus-visible {
 .dock-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .action-dock.is-collapsed .dock-body {
@@ -694,15 +695,15 @@ textarea:focus-visible {
 }
 
 .choices-list {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .choice-btn {
   width: 100%;
   min-height: 44px;
-  padding: 10px 14px;
+  padding: 9px 11px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
   background: var(--bg-paper);
@@ -710,7 +711,7 @@ textarea:focus-visible {
   text-align: left;
   display: flex;
   align-items: flex-start;
-  gap: 11px;
+  gap: 8px;
   transition:
     background-color 170ms ease,
     border-color 170ms ease,
@@ -729,7 +730,7 @@ textarea:focus-visible {
 
 .choice-num {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--accent-gold);
   padding-top: 2px;
   flex-shrink: 0;
@@ -737,9 +738,13 @@ textarea:focus-visible {
 
 .choice-label {
   flex: 1;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.82rem;
+  line-height: 1.44;
   color: var(--text-ivory);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .choice-arrow {
@@ -1426,6 +1431,7 @@ textarea:focus-visible {
   }
 
   .illustration-stage {
+    width: 100%;
     border-radius: 0;
     border-left: none;
     border-right: none;
@@ -1438,6 +1444,22 @@ textarea:focus-visible {
 
   .novel-column {
     padding: 28px 22px 24px;
+  }
+
+  .choices-list {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .choice-btn {
+    padding: 10px 14px;
+    gap: 11px;
+  }
+
+  .choice-label {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    -webkit-line-clamp: unset;
   }
 
   .reader-main {
