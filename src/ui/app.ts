@@ -791,7 +791,9 @@ export class MultiverseSchemerApp {
                         <span class="relic-name">${r.icon} ${escapeHtml(r.name)}</span>
                         <span class="rarity-tag" style="--rarity-color:${meta.color}; --rarity-bg:${meta.bg}">${meta.label}</span>
                       </div>
-                      <span class="pill">${escapeHtml(WORLDS[r.worldId].name)}</span>
+                      <div class="chip-list">
+                        <span class="pill">${escapeHtml(WORLDS[r.worldId].name)}</span>
+                      </div>
                       <div class="relic-desc">${escapeHtml(r.description)}</div>
                       <div class="relic-bluff">💡 ${escapeHtml(r.bluffHint)}</div>
                       <button class="btn btn-sm btn-danger" style="margin-top:6px;" data-remove-vault="${r.id}">

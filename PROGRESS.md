@@ -5,4 +5,4 @@
 - [x] Phase 3: Build `src/engine/simulator.ts` and pass `npx vitest run` (`simulator.test.ts` simulating 40 runs across all 4 worlds + Soul Vault + Cross-World triggers).
 - [x] Phase 4: Build 4-theme 2D Canvas map (`src/render/worldMap.ts`) and Web Audio SFX (`src/audio/sfx.ts`).
 - [x] Phase 5: Build responsive Thai UI (`src/ui/app.ts`, `src/style.css`).
-- [ ] Phase 6: Self-QC & Verification (`npm run build`, `npx vitest run`, browser verify across 2 worlds + Soul Vault carry-over, commit & push to `origin main`).
+- [x] Phase 6: Self-QC & Verification (`npm run build`, `npx vitest run`, browser verify across 2 worlds + Soul Vault carry-over, commit & push to `origin main`).
